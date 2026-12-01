@@ -1,4 +1,4 @@
-# terminal-highlight 0.0.1
+# terminal-highlight 0.0.2
 
 A Paseo plugin that highlights terminal text using configurable RE2 expressions, colors and styles. The UI supports ordered rules, descriptions, capture groups, color selection and previews. Only newly created manual terminals are wrapped; a terminal name filter is optional.
 
@@ -28,6 +28,7 @@ The local PTY relay sees terminal input and output but does not record or send t
 ```bash
 npm ci --ignore-scripts
 npm run typecheck
+npm run test:isolation
 npm run generate # after editing server/highlight.py
 python -m unittest discover -s server -v
 ```

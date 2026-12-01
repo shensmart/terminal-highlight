@@ -1,7 +1,7 @@
 {
   "name": "terminal-highlight",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.2",
   "files": [
     "paseo-plugin.json",
     "OVERVIEW.md",
@@ -18,7 +18,8 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "generate": "node server/generate.cjs"
+    "generate": "node server/generate.cjs",
+    "test:isolation": "node server/test-isolation.cjs"
   },
   "devDependencies": {
     "@getpaseo/plugin": "0.18.2",

@@ -14,7 +14,7 @@ const exec = promisify(execFile);
 
 async function check(config: Config, text = "", terminalName = "") {
   // stdin is used for rule text, never shell interpolation.
-  const child = exec(python, ["-c", highlightSource, "--preview"], { timeout: 5000, maxBuffer: 256 * 1024 });
+  const child = exec(python, ["-I", "-c", highlightSource, "--preview"], { timeout: 5000, maxBuffer: 256 * 1024 });
   child.child.stdin?.on("error", () => {});
   child.child.stdin?.end(JSON.stringify({ config, text, terminalName }));
   const { stdout } = await child;
@@ -53,7 +53,7 @@ export default function contribute(server: PluginServerContext) {
       return {
         ...request,
         env: { ...request.env, PASEO_HIGHLIGHT_CONFIG: Buffer.from(JSON.stringify(state.values)).toString("base64"), PASEO_HIGHLIGHT_STATS_DIRECTORY: statsDirectory },
-        wrap: [python, "-c", highlightSource],
+        wrap: [python, "-I", "-c", highlightSource],
       };
     } catch (error) {
       // A broken highlighter must never prevent a terminal from opening.
